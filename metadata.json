@@ -1,0 +1,6 @@
+{
+  "name": "AtlasHire",
+  "description": "Global AI job search, CV matcher, and document export workspace with live search grounding, visa sponsorship tracking, and Excel, CSV, PDF, and Gmail export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

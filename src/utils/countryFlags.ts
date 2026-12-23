@@ -1,0 +1,60 @@
+const COUNTRY_FLAG_MAP: Array<[RegExp, string]> = [
+  [/malta/i, '🇲🇹'],
+  [/greece/i, '🇬🇷'],
+  [/germany|deutschland/i, '🇩🇪'],
+  [/\buae\b|united arab emirates|dubai|abu dhabi/i, '🇦🇪'],
+  [/\buk\b|united kingdom|britain|england|scotland|wales/i, '🇬🇧'],
+  [/poland/i, '🇵🇱'],
+  [/canada/i, '🇨🇦'],
+  [/australia/i, '🇦🇺'],
+  [/france/i, '🇫🇷'],
+  [/italy/i, '🇮🇹'],
+  [/spain/i, '🇪🇸'],
+  [/portugal/i, '🇵🇹'],
+  [/cyprus/i, '🇨🇾'],
+  [/croatia/i, '🇭🇷'],
+  [/netherlands|holland/i, '🇳🇱'],
+  [/ireland/i, '🇮🇪'],
+  [/qatar|doha/i, '🇶🇦'],
+  [/saudi/i, '🇸🇦'],
+  [/oman/i, '🇴🇲'],
+  [/bahrain/i, '🇧🇭'],
+  [/kuwait/i, '🇰🇼'],
+  [/singapore/i, '🇸🇬'],
+  [/japan/i, '🇯🇵'],
+  [/norway/i, '🇳🇴'],
+  [/sweden/i, '🇸🇪'],
+  [/denmark/i, '🇩🇰'],
+  [/switzerland/i, '🇨🇭'],
+  [/austria/i, '🇦🇹'],
+  [/belgium/i, '🇧🇪'],
+  [/czech/i, '🇨🇿'],
+  [/hungary/i, '🇭🇺'],
+  [/romania/i, '🇷🇴'],
+  [/new zealand/i, '🇳🇿'],
+  [/\busa\b|united states|america/i, '🇺🇸'],
+  [/india/i, '🇮🇳'],
+  [/philippines/i, '🇵🇭'],
+  [/nepal/i, '🇳🇵'],
+  [/lithuania/i, '🇱🇹'],
+  [/estonia/i, '🇪🇪'],
+  [/latvia/i, '🇱🇻'],
+  [/luxembourg/i, '🇱🇺'],
+  [/finland/i, '🇫🇮'],
+  [/slovakia/i, '🇸🇰'],
+  [/slovenia/i, '🇸🇮'],
+  [/bulgaria/i, '🇧🇬'],
+  [/malaysia/i, '🇲🇾'],
+  [/thailand/i, '🇹🇭'],
+  [/south korea|korea/i, '🇰🇷'],
+  [/europe|\beu\b/i, '🇪🇺'],
+];
+
+export function getCountryFlag(country?: string): string {
+  const value = (country || '').trim();
+  if (!value) return '🌍';
+  for (const [pattern, flag] of COUNTRY_FLAG_MAP) {
+    if (pattern.test(value)) return flag;
+  }
+  return '🌍';
+}
