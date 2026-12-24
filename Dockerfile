@@ -1,11 +1,12 @@
-FROM node:20-slim
+FROM node:24-slim
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install --legacy-peer-deps
+RUN npm install --legacy-peer-deps --no-audit --no-fund
 
 COPY . .
+ENV NODE_ENV=production
 RUN npm run build
 
 ENV PORT=7860
