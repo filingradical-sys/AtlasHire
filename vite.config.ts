@@ -4,6 +4,13 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const isHmrDisabled = process.env.DISABLE_HMR === 'true';
+const extraAllowedHosts = (process.env.VITE_ALLOWED_HOSTS ?? '')
+  .split(',')
+  .map((host) => host.trim())
+  .filter(Boolean);
+const hmrHost = process.env.VITE_HMR_HOST;
+
 export default defineConfig(() => {
   return {
     plugins: [
@@ -40,11 +47,25 @@ export default defineConfig(() => {
       },
     },
     server: {
+      // Allow known preview hosts without hardcoding rotating subdomains.
+      // For a domain you own, a leading dot (e.g. ".preview.example.com")
+      // matches that host and its subdomains; avoid shared tunnel suffixes.
+      allowedHosts: ['atlashire-2gncmm9f.back4.app', ...extraAllowedHosts],
+      // Preserve TLS/proxy client origin when terminated at an HTTPS reverse proxy.
+      origin: process.env.VITE_SERVER_ORIGIN,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
+      hmr: isHmrDisabled
+        ? false
+        : hmrHost
+          ? {
+              host: hmrHost,
+              protocol: 'wss',
+              clientPort: Number(process.env.VITE_HMR_CLIENT_PORT ?? 443),
+            }
+          : true,
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      watch: isHmrDisabled ? null : {},
     },
   };
 });
